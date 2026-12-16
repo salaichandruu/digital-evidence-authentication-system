@@ -1,0 +1,36 @@
+from django.urls import path
+from .views import (
+    CNNAnalysisView,
+    CNNModelStatusView,
+    CNNPredictionListView,
+    ELAAnalysisView,
+    ELAResultListView,
+    EvidenceComparisonListView,
+    EvidenceComparisonView,
+    ImageAnalysisCreateView,
+    ImageAnalysisListView,
+    MetadataAnalysisListView,
+    MetadataAnalysisView,
+    PHashAnalysisView,
+    PHashResultListView,
+    VideoAnalysisListView,
+    VideoAnalysisView,
+)
+
+urlpatterns = [
+    path("image-analysis/", ImageAnalysisCreateView.as_view(), name="forensics-image-analysis"),
+    path("image-analysis/history/", ImageAnalysisListView.as_view(), name="forensics-image-history"),
+    path("ela/", ELAAnalysisView.as_view(), name="forensics-ela"),
+    path("ela/history/", ELAResultListView.as_view(), name="forensics-ela-history"),
+    path("phash/", PHashAnalysisView.as_view(), name="forensics-phash"),
+    path("phash/history/", PHashResultListView.as_view(), name="forensics-phash-history"),
+    path("cnn/", CNNAnalysisView.as_view(), name="forensics-cnn"),
+    path("cnn/history/", CNNPredictionListView.as_view(), name="forensics-cnn-history"),
+    path("cnn/status/", CNNModelStatusView.as_view(), name="forensics-cnn-status"),
+    path("video-analysis/", VideoAnalysisView.as_view(), name="forensics-video"),
+    path("video-analysis/history/", VideoAnalysisListView.as_view(), name="forensics-video-history"),
+    path("metadata-analysis/", MetadataAnalysisView.as_view(), name="forensics-metadata"),
+    path("metadata-analysis/history/", MetadataAnalysisListView.as_view(), name="forensics-metadata-history"),
+    path("compare/", EvidenceComparisonView.as_view(), name="forensics-compare"),
+    path("compare/history/", EvidenceComparisonListView.as_view(), name="forensics-compare-history"),
+]

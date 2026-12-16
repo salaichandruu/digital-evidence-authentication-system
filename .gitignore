@@ -1,0 +1,35 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Databases
+*.sqlite3
+*.db
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+backend/staticfiles/
+backend/media/
+backend/.keras/
+
+# Large training datasets (keep trained weights in backend/ai_models/weights/)
+ai_models/dataset/
+
+# Node / Vite / React
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
